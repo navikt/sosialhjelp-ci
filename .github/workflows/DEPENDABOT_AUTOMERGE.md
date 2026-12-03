@@ -35,6 +35,7 @@ on:
 
 jobs:
   automerge:
+    permissions: {}
     uses: navikt/sosialhjelp-ci/.github/workflows/dependabot_automerge.yml@main
     secrets:
       CLIENT_ID: ${{ vars.CLIENT_ID }}
