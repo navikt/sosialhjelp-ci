@@ -1,0 +1,63 @@
+name: 'Dependabot automerge'
+
+on:
+  workflow_call:
+    inputs:
+      semver-filter:
+        type: string
+        default: 'patch, minor'
+      minimum-age-of-pr:
+        type: string
+        default: '2'
+      blackout-periods:
+        type: string
+        default: 'Sat,Sun,Dec 24-Jan 5'
+      ignored-dependencies:
+        type: string
+        default: ''
+      ignored-versions:
+        type: string
+        default: ''
+      always-allow:
+        type: string
+        default: ''
+      merge-method:
+        type: string
+        default: 'squash'
+    secrets:
+      CLIENT_ID:
+        required: true
+      PRIVATE_KEY:
+        required: true
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      # Token fra GitHub-appen (ikke GITHUB_TOKEN), slik at mergen trigger deploy-workflows
+      - name: Hent token fra GitHub-appen
+        id: app-token
+        uses: actions/create-github-app-token@v3.3.0
+        with:
+          client-id: ${{ secrets.CLIENT_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-statuses: read
+          permission-workflows: write
+      - name: Automerge Dependabot PRs
+        uses: navikt/automerge-dependabot@v1.8.0
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          minimum-age-of-pr: ${{ inputs.minimum-age-of-pr }}
+          blackout-periods: ${{ inputs.blackout-periods }}
+          ignored-dependencies: ${{ inputs.ignored-dependencies }}
+          ignored-versions: ${{ inputs.ignored-versions }}
+          always-allow: ${{ inputs.always-allow }}
+          semver-filter: ${{ inputs.semver-filter }}
+          merge-method: ${{ inputs.merge-method }}
+          auto-approve: 'false'
+          update-branch-before-merge: 'true'
+          max-update-wait-seconds: '600'
