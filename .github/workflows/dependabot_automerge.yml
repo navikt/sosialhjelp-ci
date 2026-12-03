@@ -46,6 +46,7 @@ jobs:
           permission-pull-requests: write
           permission-checks: read
           permission-statuses: read
+          permission-workflows: write
       - name: Automerge Dependabot PRs
         uses: navikt/automerge-dependabot@v1.8.0
         with:

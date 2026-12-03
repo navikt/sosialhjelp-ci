@@ -6,7 +6,9 @@ Mergen gjøres med et token fra en GitHub-app, ikke `GITHUB_TOKEN`, slik at
 mergen starter deploy-workflows i repoet.
 
 ### Forutsetninger i repoet som bruker workflowen
-* GitHub-appen har tilgang til repoet
+* GitHub-appen har tilgang til repoet, med rettighetene `contents: write`,
+  `pull-requests: write`, `checks: read`, `statuses: read` og `workflows: write`.
+  `workflows: write`
 * Variabelen `CLIENT_ID` (appens client ID) og secreten `PRIVATE_KEY` (appens private nøkkel)
 * Branch protection med påkrevde sjekker, slik at bare PR-er med grønne tester blir merget
 
