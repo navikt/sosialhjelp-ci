@@ -48,7 +48,7 @@ jobs:
           permission-statuses: read
           permission-workflows: write
       - name: Automerge Dependabot PRs
-        uses: navikt/automerge-dependabot@v1.8.0
+        uses: navikt/automerge-dependabot@v1.9.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           minimum-age-of-pr: ${{ inputs.minimum-age-of-pr }}
