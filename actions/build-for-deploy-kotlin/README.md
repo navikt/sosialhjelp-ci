@@ -6,6 +6,7 @@ Et typisk bygg for deploy. Inkluderer:
 * Returnerer tag som ble laget
 
 ### Inputs
+* `java-version` JDK-versjon for bygget. Standard er `21`. Sett `25` for Java 25.
 * `github-token`
 * `build-image` Skal image bygges og pushes, eller finnes det ifra før?
 

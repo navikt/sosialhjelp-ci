@@ -2,6 +2,10 @@ name: 'Build for Deploy'
 description: 'Release tag, Build Kotlin, Build Docker Image and Push'
 
 inputs:
+  java-version:
+    required: false
+    description: "Java version to run on"
+    default: '21'
   image-suffix:
     required: false
     description: "Docker Image Name"
@@ -17,9 +21,10 @@ runs:
     - uses: actions/checkout@v4
 
     - name: 'Assemble Kotlin'
-      uses: navikt/sosialhjelp-ci/actions/build-kotlin@main
+      uses: navikt/sosialhjelp-ci/actions/build-kotlin@e0f771a2f64eac0a451b97c78268eda45707f120 # Java version input
       with:
         task-type: 'assemble'
+        java-version: ${{ inputs.java-version }}
 
     # Disse trengs for å publisere arm64 docker image
     - name: Set up QEMU
