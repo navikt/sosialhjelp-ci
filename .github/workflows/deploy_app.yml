@@ -3,6 +3,11 @@
   on:
     workflow_call:
       inputs:
+        java-version:
+          required: false
+          type: string
+          description: 'Java version to run on'
+          default: '21'
         cluster-name:
           required: true
           type: string
@@ -31,7 +36,9 @@
 
         - name: 'Release tag and Build Image'
           id: docker-build-push
-          uses: navikt/sosialhjelp-ci/actions/build-for-deploy-kotlin@main
+          uses: ./actions/build-for-deploy-kotlin # Java version input
+          with:
+            java-version: ${{ inputs.java-version }}
 
     deploy:
       name: 'Deploy to ${{ inputs.cluster-name }}'
@@ -47,4 +54,3 @@
             REF: ${{ github.sha }}
             PRINT_PAYLOAD: true
             VAR: image=${{ needs.build-image-and-tag.outputs.image }}
-
