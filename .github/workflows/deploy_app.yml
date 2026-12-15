@@ -36,7 +36,7 @@
 
         - name: 'Release tag and Build Image'
           id: docker-build-push
-          uses: ./actions/build-for-deploy-kotlin # Java version input
+          uses: $/actions/build-for-deploy-kotlin # Java version input
           with:
             java-version: ${{ inputs.java-version }}
 

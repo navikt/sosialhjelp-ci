@@ -21,7 +21,7 @@ runs:
     - uses: actions/checkout@v4
 
     - name: 'Assemble Kotlin'
-      uses: ./actions/build-kotlin # Java version input
+      uses: $/actions/build-kotlin # Java version input
       with:
         task-type: 'assemble'
         java-version: ${{ inputs.java-version }}
