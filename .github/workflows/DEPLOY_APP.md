@@ -8,6 +8,7 @@ ifra før. Hvis ikke bygges det.
 Jobb 2 kjører NAIS Deploy med inputs og tag fra jobb 1.
 
 ### Inputs:
+* `java-version` JDK-versjon for bygget. Standard er `21`. Sett `25` for Java 25.
 * `cluster-name` Hvilket nais-cluster skal appen deployes til.
 * `resource-name` Hva heter k8s resource fila som skal brukes.
 * `resource-folder` Hvilken folder: (dev/prod). Default: `dev`

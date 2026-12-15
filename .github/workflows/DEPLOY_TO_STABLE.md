@@ -6,6 +6,8 @@ ut siste tag (versjon fra commit) og bygger image.
 
 Jobb 2 og 3 deployer imaget til prod og prod-test.
 
+Inputen `java-version` velger JDK-versjon for bygget. Standard er `21`. Sett `25` for Java 25.
+
 Eksempel på bruk (deploy til produksjon):
 ```yaml
 jobs:
