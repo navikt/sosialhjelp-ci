@@ -36,7 +36,7 @@
 
         - name: 'Release tag and Build Image'
           id: docker-build-push
-          uses: navikt/sosialhjelp-ci/actions/build-for-deploy-kotlin@5d9628f28898cd0a513b4c7056051a9884427b2d # Java version input
+          uses: ./actions/build-for-deploy-kotlin # Java version input
           with:
             java-version: ${{ inputs.java-version }}
 
